@@ -1,0 +1,103 @@
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ish e'lonlari sayti</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IshTop — Ish e'lonlari sayti</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo">IshTop</a>
+      <a href="#" class="logo">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+    <rect width="24" height="24" rx="6" fill="#2563eb"/>
+    <path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2Zm2 0h4V7h-4v1Z" fill="#fff"/>
+  </svg>
+  <span>IshTop</span>
+</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Orzuingizdagi ishni toping</h1>
+      <p>Nomzodlar va ish beruvchilar uchun qulay platforma</p>
+
+      <div class="search-form">
+        <input type="text" id="searchInput" placeholder="Lavozim, shahar yoki kompaniya...">
+        <select id="typeFilter">
+          <option value="all">Barcha ish turlari</option>
+          <option value="Toshkent">Toshkent</option>
+          <option value="Masofaviy">Masofaviy</option>
+        </select>
+        <button id="searchBtn" class="btn-primary">Qidirish</button>
+      </div>
+    </section>
+
+    <section id="jobsSection" class="jobs-section">
+      <div class="section-head">
+        <h2>Mashhur vakansiyalar</h2>
+        <span id="jobsCount">3 ta e'lon</span>
+      </div>
+
+      <div class="jobs-grid" id="jobsGrid">
+        <article class="job-card" data-location="Toshkent">
+          <span class="badge">Toshkent</span>
+          <h3>Junior Frontend Developer</h3>
+          <p class="company">TechStart</p>
+          <p class="salary">4 500 000 – 7 000 000 so'm</p>
+          <p class="desc">HTML, CSS, JavaScript asoslari va jamoada ishlash ko‘nikmasi.</p>
+          <button class="apply-btn">Ariza topshirish</button>
+        </article>
+
+        <article class="job-card" data-location="Masofaviy">
+          <span class="badge">Masofaviy</span>
+          <h3>UI/UX Dizayner</h3>
+          <p class="company">IjodHub</p>
+          <p class="salary">5 000 000 – 9 000 000 so'm</p>
+          <p class="desc">Veb va mobil interfeyslar uchun zamonaviy maketlar tayyorlash.</p>
+          <button class="apply-btn">Ariza topshirish</button>
+        </article>
+
+        <article class="job-card" data-location="Toshkent">
+          <span class="badge">Toshkent</span>
+          <h3>SMM Mutaxassisi</h3>
+          <p class="company">MarketPro</p>
+          <p class="salary">3 500 000 – 6 000 000 so'm</p>
+          <p class="desc">Ijtimoiy tarmoqlar uchun kontent reja va postlar tayyorlash.</p>
+          <button class="apply-btn">Ariza topshirish</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="aboutSection" class="about-box">
+      <h2>Sayt haqida</h2>
+      <p>
+        IshTop — ish izlovchilar uchun mos vakansiyalarni tez topish, ish beruvchilar uchun esa
+        e'lon joylashtirishni soddalashtiruvchi loyiha.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 IshTop. Barcha huquqlar himoyalangan.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+</body>
+</html>
