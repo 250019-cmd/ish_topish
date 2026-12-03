@@ -34,14 +34,52 @@ searchBtn.addEventListener("click", filterJobs);
 searchInput.addEventListener("input", filterJobs);
 typeFilter.addEventListener("change", filterJobs);
 
-applyButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const jobTitle = btn.parentElement.querySelector("h3").textContent;
-    alert(`"${jobTitle}" vakansiyasiga arizangiz qabul qilindi!`);
-  });
-});
 
+if(postJobBtn)
 postJobBtn.addEventListener("click", (e) => {
   e.preventDefault();
   alert("Yangi ish e'loni qo'shish bo'limi tayyorlanmoqda.");
+});
+const applyModal = document.getElementById("applyModal");
+const closeApplyModal = document.getElementById("closeApplyModal");
+const applyForm = document.getElementById("applyForm");
+let currentJobTitle = "";
+
+applyButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".job-card");
+    currentJobTitle = card.querySelector("h3").textContent;
+
+    document.getElementById("modalBadge").textContent = card.querySelector(".badge").textContent;
+    document.getElementById("modalJobTitle").textContent = currentJobTitle;
+    document.getElementById("modalCompany").textContent = card.querySelector(".company").textContent;
+    document.getElementById("modalSalary").textContent = card.querySelector(".salary").textContent;
+    document.getElementById("modalDesc").textContent = card.querySelector(".desc").textContent;
+
+    applyModal.classList.add("open");
+    applyModal.setAttribute("aria-hidden", "false");
+  });
+});
+
+applyForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("applicantName").value.trim();
+  const phone = document.getElementById("applicantPhone").value.trim();
+  const note = document.getElementById("applicantNote").value.trim();
+
+  console.log("Ariza:", { jobTitle: currentJobTitle, name, phone, note });
+  alert(`Rahmat, ${name}! "${currentJobTitle}" vakansiyasiga arizangiz yuborildi.`);
+
+  applyForm.reset();
+  applyModal.classList.remove("open");
+});
+
+closeApplyModal.addEventListener("click", () => {
+  applyModal.classList.remove("open");
+});
+
+window.addEventListener("click", (e) => {
+  if (e.target === applyModal) {
+    applyModal.classList.remove("open");
+  }
 });
