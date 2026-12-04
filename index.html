@@ -18,6 +18,17 @@
   </svg>
   <span>IshTop</span>
 </a>
+<nav class="nav" aria-label="Asosiy menyu">
+          <a href="#" class="nav-link active">Bosh sahifa</a>
+          <a href="#jobsSection" class="nav-link">Ish e'lonlari</a>
+          <a href="#postJob" class="nav-link" id="postJobBtn">Ish e'lonlari joylash</a>
+          <a href="#aboutSection" class="nav-link">Biz haqimizda</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <a href="#profile" class="profile-btn" id="profileBtn">Profil</a>
+      </div>
     </div>
   </header>
 
@@ -84,12 +95,59 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 IshTop. Barcha huquqlar himoyalangan.</p>
+      <div class="footer-top">
+        <div class="footer-left">
+          <a href="#" class="footer-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="6" fill="#2563eb"/>
+              <path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2Zm2 0h4V7h-4v1Z" fill="#fff"/>
+            </svg>
+            <span>IshTop</span>
+          </a>
+
+          <nav class="footer-links" aria-label="Footer menyu">
+            <a href="#aboutSection">Sayt haqida</a>
+            <a href="#contact" id="contactLink">Aloqa</a>
+            <a href="#ads" id="adsLink">Reklama</a>
+            <a href="#team" id="teamLink">IshTop jamoasi</a>
+          </nav>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 IshTop. Sayt materiallaridan foydalanilganda manba ko‘rsatilishi shart.</p>
+      </div>
     </div>
   </footer>
+   
+<!-- Ariza topshirish oynasi (Modal) -->
+  <div id="applyModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" id="closeApplyModal" class="close-btn">&times;</button>
+      <span id="modalBadge" class="badge">Toshkent</span>
+      <h2 id="modalJobTitle">Vakansiya nomi</h2>
+      <p id="modalCompany" class="company">Kompaniya</p>
+      <p id="modalSalary" class="salary">Maosh</p>
+      <p id="modalDesc" class="desc">Tavsif</p>
 
+      <form id="applyForm">
+        <div class="form-field">
+          <label for="applicantName">Ism-familiyangiz</label>
+          <input type="text" id="applicantName" required placeholder="Ismingiz va familiyangiz">
+        </div>
+        <div class="form-field">
+          <label for="applicantPhone">Telefon raqamingiz</label>
+          <input type="tel" id="applicantPhone" required placeholder="+998 90 123 45 67">
+        </div>
+        <div class="form-field">
+          <label for="applicantNote">Izoh (ixtiyoriy)</label>
+          <textarea id="applicantNote" rows="2" placeholder="Qisqacha ma'lumot..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-btn">Arizani yuborish</button>
+      </form>
+    </div>
+  </div>
   <script src="script.js"></script>
-</body>
-</html>
+
 </body>
 </html>
