@@ -87,9 +87,34 @@
       <p>© 2026 IshTop. Barcha huquqlar himoyalangan.</p>
     </div>
   </footer>
+<!-- Ariza topshirish oynasi (Modal) -->
+  <div id="applyModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" id="closeApplyModal" class="close-btn">&times;</button>
+      <span id="modalBadge" class="badge">Toshkent</span>
+      <h2 id="modalJobTitle">Vakansiya nomi</h2>
+      <p id="modalCompany" class="company">Kompaniya</p>
+      <p id="modalSalary" class="salary">Maosh</p>
+      <p id="modalDesc" class="desc">Tavsif</p>
 
+      <form id="applyForm">
+        <div class="form-field">
+          <label for="applicantName">Ism-familiyangiz</label>
+          <input type="text" id="applicantName" required placeholder="Ismingiz va familiyangiz">
+        </div>
+        <div class="form-field">
+          <label for="applicantPhone">Telefon raqamingiz</label>
+          <input type="tel" id="applicantPhone" required placeholder="+998 90 123 45 67">
+        </div>
+        <div class="form-field">
+          <label for="applicantNote">Izoh (ixtiyoriy)</label>
+          <textarea id="applicantNote" rows="2" placeholder="Qisqacha ma'lumot..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-btn">Arizani yuborish</button>
+      </form>
+    </div>
+  </div>
   <script src="script.js"></script>
-</body>
-</html>
+
 </body>
 </html>
