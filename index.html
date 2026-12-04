@@ -10,7 +10,7 @@
 <body>
   <header class="header">
     <div class="container header-inner">
-      
+      <div class="header-left">
       <a href="#" class="logo">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
     <rect width="24" height="24" rx="6" fill="#2563eb"/>
@@ -34,8 +34,9 @@
 
   <main class="container">
     <section class="hero">
+      <span class="hero-tag">🚀 O‘zbekistondagi tezkor ish platformasi</span>
       <h1>Orzuingizdagi ishni toping</h1>
-      <p>Nomzodlar va ish beruvchilar uchun qulay platforma</p>
+      <p>Nomzodlar va ish beruvchilar uchun qulay, shaffof va zamonaviy platforma</p>
 
       <div class="search-form">
         <input type="text" id="searchInput" placeholder="Lavozim, shahar yoki kompaniya...">
@@ -45,6 +46,21 @@
           <option value="Masofaviy">Masofaviy</option>
         </select>
         <button id="searchBtn" class="btn-primary">Qidirish</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <strong>1 200+</strong>
+          <span>Faol vakansiyalar</span>
+        </div>
+        <div class="stat-item">
+          <strong>350+</strong>
+          <span>Ishonchli kompaniyalar</span>
+        </div>
+        <div class="stat-item">
+          <strong>24/7</strong>
+          <span>Tezkor ariza yuborish</span>
+        </div>
       </div>
     </section>
 
@@ -106,7 +122,7 @@
           </a>
 
           <nav class="footer-links" aria-label="Footer menyu">
-            <a href="#aboutSection">Sayt haqida</a>
+   
             <a href="#contact" id="contactLink">Aloqa</a>
             <a href="#ads" id="adsLink">Reklama</a>
             <a href="#team" id="teamLink">IshTop jamoasi</a>
@@ -145,6 +161,42 @@
         </div>
         <button type="submit" class="btn-primary full-btn">Arizani yuborish</button>
       </form>
+    </div>
+  </div>
+  <!-- Ro'yxatdan o'tish va Kirish oynasi (Modal) -->
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button type="button" id="closeAuthModal" class="close-btn">&times;</button>
+      <h2 id="authTitle">Ro‘yxatdan o‘tish</h2>
+      <p class="desc" id="authSubtitle">IshTop platformasidan to‘liq foydalanish uchun hisob yarating</p>
+
+      <form id="authForm">
+        <div class="form-field" id="nameField">
+          <label for="authName">Ism-familiya</label>
+          <input type="text" id="authName" placeholder="Masalan: Dilsora Olimova">
+        </div>
+        <div class="form-field">
+          <label for="authPhone">Telefon raqam</label>
+          <input type="tel" id="authPhone" required placeholder="+998 90 123 45 67">
+        </div>
+        <div class="form-field">
+          <label for="authPassword">Parol</label>
+          <input type="password" id="authPassword" required placeholder="Kamida 6 ta belgi">
+        </div>
+        <div class="form-field" id="roleField">
+          <label for="authRole">Kim sifatida kirasiz?</label>
+          <select id="authRole">
+            <option value="candidate">Ish izlovchi</option>
+            <option value="employer">Ish beruvchi</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary full-btn" id="authSubmitBtn">Ro‘yxatdan o‘tish</button>
+      </form>
+
+      <p style="margin-top: 14px; font-size: 14px; text-align: center;">
+        <span id="authSwitchText">Allaqachon hisobingiz bormi?</span>
+        <a href="#" id="authSwitchLink" style="color: #2563eb; font-weight: 600;">Kirish</a>
+      </p>
     </div>
   </div>
   <script src="script.js"></script>
