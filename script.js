@@ -30,9 +30,9 @@ function filterJobs() {
   jobsCount.textContent = `${visibleCount} ta e'lon`;
 }
 
-searchBtn.addEventListener("click", filterJobs);
-searchInput.addEventListener("input", filterJobs);
-typeFilter.addEventListener("change", filterJobs);
+if (searchBtn)searchBtn.addEventListener("click", filterJobs);
+if (searchInput)searchInput.addEventListener("input", filterJobs);
+if (typeFilter)typeFilter.addEventListener("change", filterJobs);
 
 
 if(postJobBtn)
@@ -44,7 +44,11 @@ const applyModal = document.getElementById("applyModal");
 const closeApplyModal = document.getElementById("closeApplyModal");
 const applyForm = document.getElementById("applyForm");
 let currentJobTitle = "";
-
+function closeModal() {
+  if (!applyModal) return;
+  applyModal.classList.remove("open");
+  applyModal.setAttribute("aria-hidden", "true");
+}
 applyButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const card = btn.closest(".job-card");
@@ -60,7 +64,7 @@ applyButtons.forEach((btn) => {
     applyModal.setAttribute("aria-hidden", "false");
   });
 });
-
+if (applyForm){
 applyForm.addEventListener("submit", (e) => {
   e.preventDefault();
   const name = document.getElementById("applicantName").value.trim();
@@ -73,7 +77,8 @@ applyForm.addEventListener("submit", (e) => {
   applyForm.reset();
   applyModal.classList.remove("open");
 });
-
+}
+if(closeApplyModal)
 closeApplyModal.addEventListener("click", () => {
   applyModal.classList.remove("open");
 });
@@ -83,3 +88,24 @@ window.addEventListener("click", (e) => {
     applyModal.classList.remove("open");
   }
 });
+window.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && applyModal && applyModal.classList.contains("open")) {
+    closeModal();
+  }
+});
+const navLinks = document.querySelectorAll(".nav .nav-link");
+const profileBtn = document.getElementById("profileBtn");
+
+navLinks.forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.forEach((item) => item.classList.remove("active"));
+    link.classList.add("active");
+  });
+});
+
+if (profileBtn) {
+  profileBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    alert("Profil bo'limi tayyorlanmoqda.");
+  });
+}
