@@ -1,205 +1,263 @@
- <!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IshTop — Ish e'lonlari sayti</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IshTop orqali mos vakansiyalarni toping va ish beruvchiga ariza yuboring.">
+  <meta name="theme-color" content="#173b7a">
+  <title>IshTop — Ish topish osonroq</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
-      <div class="header-left">
-      <a href="#" class="logo">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-    <rect width="24" height="24" rx="6" fill="#2563eb"/>
-    <path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2Zm2 0h4V7h-4v1Z" fill="#fff"/>
-  </svg>
-  <span>IshTop</span>
-</a>
-<nav class="nav" aria-label="Asosiy menyu">
-          <a href="#" class="nav-link active">Bosh sahifa</a>
-          <a href="#jobsSection" class="nav-link">Ish e'lonlari</a>
-          <a href="#postJob" class="nav-link" id="postJobBtn">Ish e'lonlari joylash</a>
-          <a href="#aboutSection" class="nav-link">Biz haqimizda</a>
-        </nav>
-      </div>
+  <a class="skip-link" href="#mainContent">Asosiy qismga o'tish</a>
 
-      <div class="header-right">
-        <a href="#profile" class="profile-btn" id="profileBtn">Profil</a>
-      </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="IshTop bosh sahifasi">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img">
+            <path d="M8.25 7.25V6.5A2.5 2.5 0 0 1 10.75 4h2.5a2.5 2.5 0 0 1 2.5 2.5v.75h2A2.25 2.25 0 0 1 20 9.5v7.25A2.25 2.25 0 0 1 17.75 19H6.25A2.25 2.25 0 0 1 4 16.75V9.5a2.25 2.25 0 0 1 2.25-2.25h2Zm2 0h3.5V6.5a.5.5 0 0 0-.5-.5h-2.5a.5.5 0 0 0-.5.5v.75Z"/>
+            <path d="M4.75 12.25h14.5v2H4.75z" opacity=".42"/>
+          </svg>
+        </span>
+        <span>Ish<span>Top</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Asosiy menyu">
+        <a href="#jobsSection">Vakansiyalar</a>
+        <a href="#howItWorks">Qanday ishlaydi?</a>
+        <a href="#aboutSection">Biz haqimizda</a>
+      </nav>
+
+      <a class="header-cta" href="#jobsSection">Ish topish</a>
     </div>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <span class="hero-tag">🚀 O‘zbekistondagi tezkor ish platformasi</span>
-      <h1>Orzuingizdagi ishni toping</h1>
-      <p>Nomzodlar va ish beruvchilar uchun qulay, shaffof va zamonaviy platforma</p>
+  <main id="mainContent">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span aria-hidden="true">✦</span>
+            O'zbekistondagi ish imkoniyatlari
+          </p>
+          <h1 id="heroTitle">Yangi ish. Yangi bosqich. <span>Bir joyda.</span></h1>
+          <p class="hero-text">Sizga mos vakansiyani toping, ma'lumotlarni solishtiring va bir necha qadamda ariza yuboring.</p>
 
-      <div class="search-form">
-        <input type="text" id="searchInput" placeholder="Lavozim, shahar yoki kompaniya...">
-        <select id="typeFilter">
-          <option value="all">Barcha ish turlari</option>
-          <option value="Toshkent">Toshkent</option>
-          <option value="Masofaviy">Masofaviy</option>
-        </select>
-        <button id="searchBtn" class="btn-primary">Qidirish</button>
-      </div>
+          <form id="searchForm" class="search-panel" role="search">
+            <div class="search-field search-field-wide">
+              <label class="sr-only" for="searchInput">Lavozim yoki kompaniya</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.4a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></svg>
+              <input id="searchInput" name="q" type="search" autocomplete="off" placeholder="Lavozim yoki kompaniya">
+            </div>
 
-      <div class="hero-stats">
-        <div class="stat-item">
-          <strong>1 200+</strong>
-          <span>Faol vakansiyalar</span>
+            <div class="search-field">
+              <label class="sr-only" for="locationFilter">Hudud</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <select id="locationFilter" name="location">
+                <option value="all">Barcha hududlar</option>
+              </select>
+            </div>
+
+            <button class="button button-primary search-button" type="submit">Qidirish</button>
+          </form>
+
+          <div class="hero-benefits" aria-label="Platforma afzalliklari">
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 3.5 3.5L16 5"/></svg>Bepul qidiruv</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 3.5 3.5L16 5"/></svg>Tezkor ariza</span>
+            <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 3.5 3.5L16 5"/></svg>Mobilga mos</span>
+          </div>
         </div>
-        <div class="stat-item">
-          <strong>350+</strong>
-          <span>Ishonchli kompaniyalar</span>
-        </div>
-        <div class="stat-item">
-          <strong>24/7</strong>
-          <span>Tezkor ariza yuborish</span>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-glow"></div>
+          <div class="preview-card">
+            <div class="preview-head">
+              <span class="preview-icon"><svg viewBox="0 0 24 24"><path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1m-10 0h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/></svg></span>
+              <span><strong>Yangi vakansiyalar</strong><small>Har bir imkoniyat bir joyda</small></span>
+              <span class="status-dot"></span>
+            </div>
+            <div class="preview-job">
+              <span class="company-avatar avatar-blue">T</span>
+              <span><strong>Frontend dasturchi</strong><small>Tech kompaniya · Toshkent</small></span>
+              <span class="preview-arrow">→</span>
+            </div>
+            <div class="preview-job">
+              <span class="company-avatar avatar-violet">D</span>
+              <span><strong>UI/UX dizayner</strong><small>Masofaviy ish</small></span>
+              <span class="preview-arrow">→</span>
+            </div>
+            <div class="preview-job">
+              <span class="company-avatar avatar-green">M</span>
+              <span><strong>Marketing mutaxassisi</strong><small>Samarqand · To'liq stavka</small></span>
+              <span class="preview-arrow">→</span>
+            </div>
+          </div>
+          <div class="floating-note note-top"><span>✓</span> Oson qidiruv</div>
+          <div class="floating-note note-bottom"><span>↗</span> Bir qadamda ariza</div>
         </div>
       </div>
     </section>
 
-    <section id="jobsSection" class="jobs-section">
-      <div class="section-head">
-        <h2>Mashhur vakansiyalar</h2>
-        <span id="jobsCount">3 ta e'lon</span>
-      </div>
+    <section id="jobsSection" class="jobs-section" aria-labelledby="jobsTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Ochiq imkoniyatlar</p>
+            <h2 id="jobsTitle">Siz uchun vakansiyalar</h2>
+          </div>
+          <div class="results-meta">
+            <span id="jobsCount" aria-live="polite">Yuklanmoqda...</span>
+            <button id="resetFilters" class="text-button" type="button" hidden>Filtrni tozalash</button>
+          </div>
+        </div>
 
-      <div class="jobs-grid" id="jobsGrid">
-        <article class="job-card" data-location="Toshkent">
-          <span class="badge">Toshkent</span>
-          <h3>Junior Frontend Developer</h3>
-          <p class="company">TechStart</p>
-          <p class="salary">4 500 000 – 7 000 000 so'm</p>
-          <p class="desc">HTML, CSS, JavaScript asoslari va jamoada ishlash ko‘nikmasi.</p>
-          <button class="apply-btn">Ariza topshirish</button>
-        </article>
+        <div id="jobsLoading" class="state-panel loading-panel" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Vakansiyalar yuklanmoqda...</span>
+        </div>
 
-        <article class="job-card" data-location="Masofaviy">
-          <span class="badge">Masofaviy</span>
-          <h3>UI/UX Dizayner</h3>
-          <p class="company">IjodHub</p>
-          <p class="salary">5 000 000 – 9 000 000 so'm</p>
-          <p class="desc">Veb va mobil interfeyslar uchun zamonaviy maketlar tayyorlash.</p>
-          <button class="apply-btn">Ariza topshirish</button>
-        </article>
+        <div id="jobsError" class="state-panel error-panel" role="alert" hidden>
+          <span class="state-icon" aria-hidden="true">!</span>
+          <div>
+            <h3>Vakansiyalarni yuklab bo'lmadi</h3>
+            <p>Server ishlayotganini tekshirib, qayta urinib ko'ring.</p>
+          </div>
+          <button id="retryJobs" class="button button-secondary" type="button">Qayta urinish</button>
+        </div>
 
-        <article class="job-card" data-location="Toshkent">
-          <span class="badge">Toshkent</span>
-          <h3>SMM Mutaxassisi</h3>
-          <p class="company">MarketPro</p>
-          <p class="salary">3 500 000 – 6 000 000 so'm</p>
-          <p class="desc">Ijtimoiy tarmoqlar uchun kontent reja va postlar tayyorlash.</p>
-          <button class="apply-btn">Ariza topshirish</button>
-        </article>
+        <div id="jobsEmpty" class="state-panel empty-panel" hidden>
+          <span class="state-icon" aria-hidden="true">⌕</span>
+          <div>
+            <h3>Mos vakansiya topilmadi</h3>
+            <p>Qidiruv so'zini yoki hudud filtrini o'zgartirib ko'ring.</p>
+          </div>
+          <button id="emptyReset" class="button button-secondary" type="button">Barchasini ko'rsatish</button>
+        </div>
+
+        <div id="jobsGrid" class="jobs-grid" aria-live="polite"></div>
       </div>
     </section>
 
-    <section id="aboutSection" class="about-box">
-      <h2>Sayt haqida</h2>
-      <p>
-        IshTop — ish izlovchilar uchun mos vakansiyalarni tez topish, ish beruvchilar uchun esa
-        e'lon joylashtirishni soddalashtiruvchi loyiha.
-      </p>
+    <section id="howItWorks" class="steps-section" aria-labelledby="stepsTitle">
+      <div class="container">
+        <div class="section-heading centered-heading">
+          <div>
+            <p class="section-kicker">Oddiy jarayon</p>
+            <h2 id="stepsTitle">Ish topish uch qadamda</h2>
+          </div>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <span class="step-number">01</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.4a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></svg></span>
+            <h3>Qidiring</h3>
+            <p>Lavozim, kompaniya yoki hudud bo'yicha mos ishlarni saralang.</p>
+          </li>
+          <li>
+            <span class="step-number">02</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1m-10 0h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/></svg></span>
+            <h3>Tanlang</h3>
+            <p>Vazifa, ish turi va maosh ma'lumotlarini bir joyda solishtiring.</p>
+          </li>
+          <li>
+            <span class="step-number">03</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14m11-11-7 18-4-7-7-4 18-7Z"/></svg></span>
+            <h3>Ariza yuboring</h3>
+            <p>Aloqa ma'lumotlaringizni kiriting va arizani ish beruvchiga yuboring.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="aboutSection" class="about-section" aria-labelledby="aboutTitle">
+      <div class="container about-card">
+        <div>
+          <p class="section-kicker section-kicker-light">IshTop haqida</p>
+          <h2 id="aboutTitle">Imkoniyat bilan insonni bog'laymiz</h2>
+          <p>IshTop — ish izlovchilar uchun mos vakansiyani tez topish va ariza yuborishni soddalashtiruvchi platforma.</p>
+        </div>
+        <a class="button button-light" href="#jobsSection">Vakansiyalarni ko'rish <span aria-hidden="true">→</span></a>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-left">
-          <a href="#" class="footer-logo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <rect width="24" height="24" rx="6" fill="#2563eb"/>
-              <path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h2Zm2 0h4V7h-4v1Z" fill="#fff"/>
-            </svg>
-            <span>IshTop</span>
-          </a>
-
-          <nav class="footer-links" aria-label="Footer menyu">
-   
-            <a href="#contact" id="contactLink">Aloqa</a>
-            <a href="#ads" id="adsLink">Reklama</a>
-            <a href="#team" id="teamLink">IshTop jamoasi</a>
-          </nav>
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <p>© 2026 IshTop. Sayt materiallaridan foydalanilganda manba ko‘rsatilishi shart.</p>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="logo footer-logo" href="/" aria-label="IshTop bosh sahifasi">
+        <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.25 7.25V6.5A2.5 2.5 0 0 1 10.75 4h2.5a2.5 2.5 0 0 1 2.5 2.5v.75h2A2.25 2.25 0 0 1 20 9.5v7.25A2.25 2.25 0 0 1 17.75 19H6.25A2.25 2.25 0 0 1 4 16.75V9.5a2.25 2.25 0 0 1 2.25-2.25h2Zm2 0h3.5V6.5a.5.5 0 0 0-.5-.5h-2.5a.5.5 0 0 0-.5.5v.75Z"/></svg></span>
+        <span>Ish<span>Top</span></span>
+      </a>
+      <p>© 2026 IshTop. Barcha huquqlar himoyalangan.</p>
+      <a href="#mainContent">Yuqoriga <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
-   
-<!-- Ariza topshirish oynasi (Modal) -->
-  <div id="applyModal" class="modal" aria-hidden="true">
-    <div class="modal-content">
-      <button type="button" id="closeApplyModal" class="close-btn">&times;</button>
-      <span id="modalBadge" class="badge">Toshkent</span>
-      <h2 id="modalJobTitle">Vakansiya nomi</h2>
-      <p id="modalCompany" class="company">Kompaniya</p>
-      <p id="modalSalary" class="salary">Maosh</p>
-      <p id="modalDesc" class="desc">Tavsif</p>
+
+  <template id="jobCardTemplate">
+    <article class="job-card">
+      <div class="job-card-top">
+        <span class="job-logo" aria-hidden="true"></span>
+        <div class="job-tags">
+          <span class="tag location-tag"></span>
+          <span class="tag type-tag"></span>
+        </div>
+      </div>
+      <div>
+        <h3 class="job-title"></h3>
+        <p class="job-company"></p>
+      </div>
+      <p class="job-description"></p>
+      <div class="job-card-footer">
+        <div class="job-salary-wrap">
+          <span>Oylik maosh</span>
+          <strong class="job-salary"></strong>
+        </div>
+        <button class="button apply-button" type="button">Ariza yuborish <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="applyDialog" class="apply-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <button id="closeDialog" class="dialog-close" type="button" aria-label="Ariza oynasini yopish">×</button>
+      <p class="dialog-kicker">Ariza topshirish</p>
+      <h2 id="dialogTitle">Ma'lumotlaringizni kiriting</h2>
+      <div class="selected-job">
+        <span id="dialogJobLogo" class="job-logo" aria-hidden="true"></span>
+        <div>
+          <strong id="dialogJobTitle"></strong>
+          <span id="dialogJobMeta"></span>
+        </div>
+      </div>
 
       <form id="applyForm">
+        <input id="applicationJobId" name="jobId" type="hidden">
         <div class="form-field">
-          <label for="applicantName">Ism-familiyangiz</label>
-          <input type="text" id="applicantName" required placeholder="Ismingiz va familiyangiz">
+          <label for="applicantName">Ism-familiya <span aria-hidden="true">*</span></label>
+          <input id="applicantName" name="applicantName" type="text" autocomplete="name" minlength="2" maxlength="100" required placeholder="Masalan: Nozima Karimova">
         </div>
         <div class="form-field">
-          <label for="applicantPhone">Telefon raqamingiz</label>
-          <input type="tel" id="applicantPhone" required placeholder="+998 90 123 45 67">
+          <label for="applicantPhone">Telefon raqami <span aria-hidden="true">*</span></label>
+          <input id="applicantPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required placeholder="+998 90 123 45 67">
         </div>
         <div class="form-field">
-          <label for="applicantNote">Izoh (ixtiyoriy)</label>
-          <textarea id="applicantNote" rows="2" placeholder="Qisqacha ma'lumot..."></textarea>
+          <label for="applicantMessage">Qisqacha izoh <span>(ixtiyoriy)</span></label>
+          <textarea id="applicantMessage" name="message" rows="4" maxlength="1000" placeholder="Tajriba yoki suhbat uchun qulay vaqtni yozishingiz mumkin"></textarea>
         </div>
-        <button type="submit" class="btn-primary full-btn">Arizani yuborish</button>
+
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button id="cancelApplication" class="button button-secondary" type="button">Bekor qilish</button>
+          <button id="submitApplication" class="button button-primary" type="submit">Arizani yuborish</button>
+        </div>
       </form>
     </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span aria-hidden="true">✓</span>
+    <p></p>
   </div>
-  <!-- Ro'yxatdan o'tish va Kirish oynasi (Modal) -->
-  <div id="authModal" class="modal" aria-hidden="true">
-    <div class="modal-content">
-      <button type="button" id="closeAuthModal" class="close-btn">&times;</button>
-      <h2 id="authTitle">Ro‘yxatdan o‘tish</h2>
-      <p class="desc" id="authSubtitle">IshTop platformasidan to‘liq foydalanish uchun hisob yarating</p>
-
-      <form id="authForm">
-        <div class="form-field" id="nameField">
-          <label for="authName">Ism-familiya</label>
-          <input type="text" id="authName" placeholder="Masalan: Dilsora Olimova">
-        </div>
-        <div class="form-field">
-          <label for="authPhone">Telefon raqam</label>
-          <input type="tel" id="authPhone" required placeholder="+998 90 123 45 67">
-        </div>
-        <div class="form-field">
-          <label for="authPassword">Parol</label>
-          <input type="password" id="authPassword" required placeholder="Kamida 6 ta belgi">
-        </div>
-        <div class="form-field" id="roleField">
-          <label for="authRole">Kim sifatida kirasiz?</label>
-          <select id="authRole">
-            <option value="candidate">Ish izlovchi</option>
-            <option value="employer">Ish beruvchi</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-primary full-btn" id="authSubmitBtn">Ro‘yxatdan o‘tish</button>
-      </form>
-
-      <p style="margin-top: 14px; font-size: 14px; text-align: center;">
-        <span id="authSwitchText">Allaqachon hisobingiz bormi?</span>
-        <a href="#" id="authSwitchLink" style="color: #2563eb; font-weight: 600;">Kirish</a>
-      </p>
-    </div>
-  </div>
-  <script src="script.js"></script>
-
 </body>
 </html>
