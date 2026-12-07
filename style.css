@@ -16,22 +16,28 @@ body {
   margin: 0 auto;
   padding: 0 16px;
 }
-
+/* Header */
 .header {
   background-color: #ffffff;
   border-bottom: 1px solid #e2e8f0;
   padding: 16px 0;
   position: sticky;
   top: 0;
+  z-index: 100;
 }
 
 .header-inner {
   display: flex;
-  justify-content: space-between;
+  justify-content:flex-start;
   align-items: center;
-  gap: 16px;
+  gap: 24px;
 }
-
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
 .logo {
  
   display: inline-flex;
@@ -47,15 +53,48 @@ body {
 .nav {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-.nav a {
+.nav -link {
   text-decoration: none;
   color: #334155;
   font-weight: 500;
+  font-size: 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  background-color: #eff6ff;
+  color: #2563eb;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.profile-btn {
+  text-decoration: none;
+  background-color: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  transition: all 0.2s ease;
+}
+
+.profile-btn:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+}
+/*tugmalar*/
 .btn-primary,
 .apply-btn {
   background-color: #2563eb;
@@ -65,81 +104,140 @@ body {
   border-radius: 8px;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.15s ease;
 }
 
 .btn-primary:hover,
 .apply-btn:hover {
   background-color: #1d4ed8;
+  transform:translateY(-1px);
 }
-
+/*rangli hero banner*/
 .hero {
-  background-color: #ffffff;
-  margin-top: 28px;
-  padding: 36px 24px;
-  border-radius: 14px;
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #0ea5e9 100%);
+  color: #ffffff;
+  margin-top: 24px;
+  padding: 44px 28px;
+  border-radius: 18px;
   text-align: center;
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  box-shadow:0 12px 30px rgba(37, 99, 235, 0.22);
 }
-
+.hero-tag {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
 .hero h1 {
   font-size: 32px;
   margin-bottom: 8px;
+  font-weight: 800;
 }
 
 .hero p {
-  color: #64748b;
+  color:#ffffff;
+  font-size: 16px;
   margin-bottom: 24px;
+  opacity: 0.9;
 }
 
 .search-form {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto;
+  background-color: #ffffff;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
 }
 
 .search-form input,
 .search-form select {
   flex: 1 1 200px;
   padding: 11px 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #cbd5e1 ;
   border-radius: 8px;
   font-size: 15px;
-  background-color: #ffffff;
+  background-color:#ffffff ;
+  color: #0f172a;
 }
 
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-item strong {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat-item span {
+  font-size: 13px;
+  color: #bae6fd;
+}
+
+/* Vakansiyalar */
 .jobs-section {
-  margin-top: 32px;
+  margin-top: 36px;
 }
 
 .section-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .section-head span {
-  color: #64748b;
-  font-size: 14px;
+  background-color: #e0e7ff;
+  color: #1d4ed8;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
 }
 
 .jobs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
+  gap: 20px;
 }
 
 .job-card {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 20px;
+  border-radius: 16px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 24px rgba(37, 99, 235, 0.1);
 }
 
 .badge {
@@ -148,50 +246,186 @@ body {
   color: #2563eb;
   font-size: 12px;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: 999px;
 }
 
 .job-card h3 {
   font-size: 19px;
+  color: #0f172a;
 }
 
 .company {
   color: #64748b;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 14px;
 }
 
 .salary {
   color: #059669;
+  background-color: #ecfdf5;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 8px;
   font-weight: 700;
+  font-size: 14px;
 }
 
 .desc {
   color: #475569;
   font-size: 14px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  flex-grow: 1;
 }
 
+/* Biz haqimizda */
 .about-box {
   background-color: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 24px;
-  margin-top: 32px;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 36px;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
 }
 
 .about-box h2 {
-  margin-bottom: 8px;
+  color: #1e293b;
+  margin-bottom: 10px;
 }
 
 .about-box p {
   color: #475569;
 }
 
+/* Footer */
 .footer {
-  margin-top: 40px;
-  padding: 20px 0;
-  text-align: center;
+  margin-top: 48px;
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
   color: #64748b;
   font-size: 14px;
+}
+
+.footer-top {
+  padding: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.footer-links a {
+  text-decoration: none;
+  color: #1e293b;
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: #2563eb;
+}
+
+.footer-bottom {
+  border-top: 1px solid #e2e8f0;
+  padding: 16px 0 22px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* Modal oyna (Ariza va Ro'yxatdan o'tish) */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 23, 42, 0.55);
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  z-index: 200;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-content {
+  background-color: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 26px;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: #0f172a;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.form-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.full-btn {
+  width: 100%;
+  margin-top: 6px;
 }
