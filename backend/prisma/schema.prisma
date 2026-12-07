@@ -4,18 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
-}
-
-model User {
-  id           Int           @id @default(autoincrement())
-  name         String
-  email        String        @unique
-  password     String
-  role         String        @default("SEEKER") // SEEKER yoki EMPLOYER
-  jobs         Job[]
-  applications Application[]
-  createdAt    DateTime      @default(now())
+  url      = "file:./dev.db"
 }
 
 model Job {
@@ -23,21 +12,26 @@ model Job {
   title        String
   company      String
   location     String
+  jobType      String        @default("To'liq stavka") @map("job_type")
   salary       String?
   description  String
-  employerId   Int
-  employer     User          @relation(fields: [employerId], references: [id])
   applications Application[]
-  createdAt    DateTime      @default(now())
+  createdAt    DateTime      @default(now()) @map("created_at")
+
+  @@index([location])
+  @@index([createdAt])
+  @@map("jobs")
 }
 
 model Application {
-  id        Int      @id @default(autoincrement())
-  jobId     Int
-  job       Job      @relation(fields: [jobId], references: [id])
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
-  coverNote String?
-  status    String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
-  createdAt DateTime @default(now())
+  id            Int      @id @default(autoincrement())
+  jobId         Int      @map("job_id")
+  applicantName String   @map("applicant_name")
+  phone         String
+  message       String?
+  appliedAt     DateTime @default(now()) @map("applied_at")
+  job           Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@index([jobId])
+  @@map("applications")
 }

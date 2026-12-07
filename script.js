@@ -1,170 +1,281 @@
-const searchInput = document.getElementById("searchInput");
-const typeFilter = document.getElementById("typeFilter");
-const searchBtn = document.getElementById("searchBtn");
-const jobsCount = document.getElementById("jobsCount");
-const cards = document.querySelectorAll(".job-card");
-const applyButtons = document.querySelectorAll(".apply-btn");
-const postJobBtn = document.getElementById("postJobBtn");
+"use strict";
 
-function filterJobs() {
-  const query = searchInput.value.toLowerCase().trim();
-  const selectedLocation = typeFilter.value;
-  let visibleCount = 0;
+const API_BASE = "/api";
+const AVATAR_CLASSES = ["avatar-blue", "avatar-violet", "avatar-green"];
 
-  cards.forEach((card) => {
-    const text = card.innerText.toLowerCase();
-    const location = card.dataset.location;
+const elements = {
+  searchForm: document.getElementById("searchForm"),
+  searchInput: document.getElementById("searchInput"),
+  locationFilter: document.getElementById("locationFilter"),
+  jobsCount: document.getElementById("jobsCount"),
+  resetFilters: document.getElementById("resetFilters"),
+  jobsLoading: document.getElementById("jobsLoading"),
+  jobsError: document.getElementById("jobsError"),
+  retryJobs: document.getElementById("retryJobs"),
+  jobsEmpty: document.getElementById("jobsEmpty"),
+  emptyReset: document.getElementById("emptyReset"),
+  jobsGrid: document.getElementById("jobsGrid"),
+  jobTemplate: document.getElementById("jobCardTemplate"),
+  dialog: document.getElementById("applyDialog"),
+  closeDialog: document.getElementById("closeDialog"),
+  cancelApplication: document.getElementById("cancelApplication"),
+  dialogJobLogo: document.getElementById("dialogJobLogo"),
+  dialogJobTitle: document.getElementById("dialogJobTitle"),
+  dialogJobMeta: document.getElementById("dialogJobMeta"),
+  applyForm: document.getElementById("applyForm"),
+  applicationJobId: document.getElementById("applicationJobId"),
+  formStatus: document.getElementById("formStatus"),
+  submitApplication: document.getElementById("submitApplication"),
+  toast: document.getElementById("toast"),
+};
 
-    const matchesText = text.includes(query);
-    const matchesLocation =
-      selectedLocation === "all" || location === selectedLocation;
+const FIELD_INPUTS = {
+  applicantName: document.getElementById("applicantName"),
+  phone: document.getElementById("applicantPhone"),
+  message: document.getElementById("applicantMessage"),
+};
 
-    if (matchesText && matchesLocation) {
-      card.style.display = "flex";
-      visibleCount++;
-    } else {
-      card.style.display = "none";
-    }
-  });
+let jobsById = new Map();
+let requestId = 0;
+let searchTimer;
+let toastTimer;
+let lastFocused = null;
 
-  jobsCount.textContent = `${visibleCount} ta e'lon`;
+function setVisible(element, visible) {
+  if (element) element.hidden = !visible;
 }
 
-if (searchBtn)searchBtn.addEventListener("click", filterJobs);
-if (searchInput)searchInput.addEventListener("input", filterJobs);
-if (typeFilter)typeFilter.addEventListener("change", filterJobs);
-
-
-if(postJobBtn)
-postJobBtn.addEventListener("click", (e) => {
-  e.preventDefault();
-  alert("Yangi ish e'loni qo'shish bo'limi tayyorlanmoqda.");
-});
-const applyModal = document.getElementById("applyModal");
-const closeApplyModal = document.getElementById("closeApplyModal");
-const applyForm = document.getElementById("applyForm");
-let currentJobTitle = "";
-function closeModal() {
-  if (!applyModal) return;
-  applyModal.classList.remove("open");
-  applyModal.setAttribute("aria-hidden", "true");
+function showState(state) {
+  setVisible(elements.jobsLoading, state === "loading");
+  setVisible(elements.jobsError, state === "error");
+  setVisible(elements.jobsEmpty, state === "empty");
+  setVisible(elements.jobsGrid, state === "list");
 }
-applyButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const card = btn.closest(".job-card");
-    currentJobTitle = card.querySelector("h3").textContent;
 
-    document.getElementById("modalBadge").textContent = card.querySelector(".badge").textContent;
-    document.getElementById("modalJobTitle").textContent = currentJobTitle;
-    document.getElementById("modalCompany").textContent = card.querySelector(".company").textContent;
-    document.getElementById("modalSalary").textContent = card.querySelector(".salary").textContent;
-    document.getElementById("modalDesc").textContent = card.querySelector(".desc").textContent;
-
-    applyModal.classList.add("open");
-    applyModal.setAttribute("aria-hidden", "false");
-  });
-});
-if (applyForm){
-applyForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  const name = document.getElementById("applicantName").value.trim();
-  const phone = document.getElementById("applicantPhone").value.trim();
-  const note = document.getElementById("applicantNote").value.trim();
-
-  console.log("Ariza:", { jobTitle: currentJobTitle, name, phone, note });
-  alert(`Rahmat, ${name}! "${currentJobTitle}" vakansiyasiga arizangiz yuborildi.`);
-
-  applyForm.reset();
-  applyModal.classList.remove("open");
-});
+function currentFilters() {
+  return {
+    q: elements.searchInput.value.trim(),
+    location: elements.locationFilter.value,
+  };
 }
-if(closeApplyModal)
-closeApplyModal.addEventListener("click", () => {
-  applyModal.classList.remove("open");
-});
 
-window.addEventListener("click", (e) => {
-  if (e.target === applyModal) {
-    applyModal.classList.remove("open");
+function hasActiveFilters() {
+  const { q, location } = currentFilters();
+  return Boolean(q) || location !== "all";
+}
+
+function initialOf(text) {
+  return (text || "?").trim().charAt(0).toUpperCase() || "?";
+}
+
+function avatarClass(id) {
+  return AVATAR_CLASSES[(Number(id) || 0) % AVATAR_CLASSES.length];
+}
+
+function fillLocations(jobs) {
+  const select = elements.locationFilter;
+  const known = new Set(Array.from(select.options, (option) => option.value));
+  const locations = [...new Set(jobs.map((job) => job.location).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "uz"));
+
+  for (const location of locations) {
+    if (known.has(location)) continue;
+    select.append(new Option(location, location));
   }
-});
-window.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && applyModal && applyModal.classList.contains("open")) {
-    closeModal();
+}
+
+function renderJobs(jobs) {
+  const fragment = document.createDocumentFragment();
+
+  for (const job of jobs) {
+    const card = elements.jobTemplate.content.firstElementChild.cloneNode(true);
+    const logo = card.querySelector(".job-logo");
+    logo.textContent = initialOf(job.company);
+    logo.classList.add(avatarClass(job.id));
+
+    card.querySelector(".location-tag").textContent = job.location;
+    card.querySelector(".type-tag").textContent = job.jobType;
+    card.querySelector(".job-title").textContent = job.title;
+    card.querySelector(".job-company").textContent = job.company;
+    card.querySelector(".job-description").textContent = job.description;
+    card.querySelector(".job-salary").textContent = job.salary || "Kelishiladi";
+
+    const button = card.querySelector(".apply-button");
+    button.dataset.jobId = String(job.id);
+    button.setAttribute("aria-label", `${job.title} vakansiyasiga ariza yuborish`);
+
+    fragment.append(card);
   }
-});
-const navLinks = document.querySelectorAll(".nav .nav-link");
-const profileBtn = document.getElementById("profileBtn");
-const heroSection = document.querySelector(".hero");
-const jobsSection = document.getElementById("jobsSection");
-const aboutSection = document.getElementById("aboutSection");
 
-navLinks.forEach((link) => {
-  link.addEventListener("click", (e) => {
-    const href = link.getAttribute("href");
-    if (href === "#postJob") return;
+  elements.jobsGrid.replaceChildren(fragment);
+}
 
-    e.preventDefault();
-    navLinks.forEach((item) => item.classList.remove("active"));
-    link.classList.add("active");
+async function loadJobs() {
+  const thisRequest = ++requestId;
+  const { q, location } = currentFilters();
+  const params = new URLSearchParams();
+  if (q) params.set("q", q);
+  if (location !== "all") params.set("location", location);
 
-    if (href === "#aboutSection") {
-      if (heroSection) heroSection.style.display = "none";
-      if (jobsSection) jobsSection.style.display = "none";
-      if (aboutSection) aboutSection.style.display = "block";
-    } else if (href === "#jobsSection") {
-      if (heroSection) heroSection.style.display = "block";
-      if (jobsSection) jobsSection.style.display = "block";
-      if (aboutSection) aboutSection.style.display = "none";
-    } else {
-      if (heroSection) heroSection.style.display = "block";
-      if (jobsSection) jobsSection.style.display = "block";
-      if (aboutSection) aboutSection.style.display = "block";
+  showState("loading");
+  elements.jobsCount.textContent = "Yuklanmoqda...";
+  setVisible(elements.resetFilters, hasActiveFilters());
+
+  try {
+    const query = params.toString();
+    const response = await fetch(`${API_BASE}/jobs${query ? `?${query}` : ""}`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const payload = await response.json();
+    if (thisRequest !== requestId) return;
+
+    const jobs = Array.isArray(payload.jobs) ? payload.jobs : [];
+    jobsById = new Map(jobs.map((job) => [String(job.id), job]));
+    if (!q && location === "all") fillLocations(jobs);
+
+    elements.jobsCount.textContent = `${jobs.length} ta e'lon`;
+    if (jobs.length === 0) {
+      elements.jobsGrid.replaceChildren();
+      showState("empty");
+      return;
     }
-  });
+
+    renderJobs(jobs);
+    showState("list");
+  } catch (error) {
+    if (thisRequest !== requestId) return;
+    console.error("Vakansiyalarni yuklashda xato:", error);
+    elements.jobsCount.textContent = "Xatolik";
+    showState("error");
+  }
+}
+
+function resetFilters() {
+  elements.searchInput.value = "";
+  elements.locationFilter.value = "all";
+  loadJobs();
+}
+
+function clearFieldErrors() {
+  for (const input of Object.values(FIELD_INPUTS)) {
+    input.removeAttribute("aria-invalid");
+  }
+  elements.formStatus.textContent = "";
+  elements.formStatus.classList.remove("success");
+}
+
+function openApplication(job) {
+  lastFocused = document.activeElement;
+  elements.applyForm.reset();
+  clearFieldErrors();
+
+  elements.applicationJobId.value = String(job.id);
+  elements.dialogJobLogo.textContent = initialOf(job.company);
+  elements.dialogJobLogo.classList.remove(...AVATAR_CLASSES);
+  elements.dialogJobLogo.classList.add(avatarClass(job.id));
+  elements.dialogJobTitle.textContent = job.title;
+  elements.dialogJobMeta.textContent = [job.company, job.location, job.salary].filter(Boolean).join(" · ");
+
+  elements.dialog.showModal();
+  FIELD_INPUTS.applicantName.focus();
+}
+
+function closeApplication() {
+  if (elements.dialog.open) elements.dialog.close();
+}
+
+function showToast(message) {
+  const text = elements.toast.querySelector("p");
+  text.textContent = message;
+  elements.toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    elements.toast.hidden = true;
+  }, 4500);
+}
+
+async function submitApplication(event) {
+  event.preventDefault();
+  clearFieldErrors();
+
+  if (!elements.applyForm.reportValidity()) return;
+
+  const body = {
+    jobId: Number(elements.applicationJobId.value),
+    applicantName: FIELD_INPUTS.applicantName.value.trim(),
+    phone: FIELD_INPUTS.phone.value.trim(),
+    message: FIELD_INPUTS.message.value.trim(),
+  };
+
+  elements.submitApplication.disabled = true;
+  elements.submitApplication.textContent = "Yuborilmoqda...";
+
+  try {
+    const response = await fetch(`${API_BASE}/applications`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    const payload = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      const fields = payload.fields || {};
+      let firstInvalid = null;
+      for (const [name, input] of Object.entries(FIELD_INPUTS)) {
+        if (fields[name]) {
+          input.setAttribute("aria-invalid", "true");
+          firstInvalid ??= input;
+        }
+      }
+      const fieldMessages = Object.values(fields).join(" ");
+      elements.formStatus.textContent = fieldMessages || payload.error || "Arizani yuborib bo'lmadi.";
+      firstInvalid?.focus();
+      return;
+    }
+
+    closeApplication();
+    showToast(payload.message || "Arizangiz yuborildi.");
+  } catch (error) {
+    console.error("Ariza yuborishda xato:", error);
+    elements.formStatus.textContent = "Server bilan aloqa yo'q. Keyinroq qayta urinib ko'ring.";
+  } finally {
+    elements.submitApplication.disabled = false;
+    elements.submitApplication.textContent = "Arizani yuborish";
+  }
+}
+
+elements.searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  clearTimeout(searchTimer);
+  loadJobs();
 });
 
-const authModal = document.getElementById("authModal");
-const closeAuthModal = document.getElementById("closeAuthModal");
-const authForm = document.getElementById("authForm");
-const authSwitchLink = document.getElementById("authSwitchLink");
-let isLoginMode = false;
+elements.searchInput.addEventListener("input", () => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(loadJobs, 300);
+});
 
-if (profileBtn && authModal) {
-  profileBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    authModal.classList.add("open");
-    authModal.setAttribute("aria-hidden", "false");
-  });
-}
+elements.locationFilter.addEventListener("change", loadJobs);
+elements.resetFilters.addEventListener("click", resetFilters);
+elements.emptyReset.addEventListener("click", resetFilters);
+elements.retryJobs.addEventListener("click", loadJobs);
 
-if (closeAuthModal && authModal) {
-  closeAuthModal.addEventListener("click", () => {
-    authModal.classList.remove("open");
-    authModal.setAttribute("aria-hidden", "true");
-  });
-}
+elements.jobsGrid.addEventListener("click", (event) => {
+  const button = event.target.closest(".apply-button");
+  if (!button) return;
+  const job = jobsById.get(button.dataset.jobId);
+  if (job) openApplication(job);
+});
 
-if (authSwitchLink) {
-  authSwitchLink.addEventListener("click", (e) => {
-    e.preventDefault();
-    isLoginMode = !isLoginMode;
-    document.getElementById("authTitle").textContent = isLoginMode ? "Kirish" : "Ro‘yxatdan o‘tish";
-    document.getElementById("authSubmitBtn").textContent = isLoginMode ? "Kirish" : "Ro‘yxatdan o‘tish";
-    document.getElementById("nameField").style.display = isLoginMode ? "none" : "block";
-    document.getElementById("roleField").style.display = isLoginMode ? "none" : "block";
-    document.getElementById("authSwitchText").textContent = isLoginMode ? "Hisobingiz yo‘qmi?" : "Allaqachon hisobingiz bormi?";
-    authSwitchLink.textContent = isLoginMode ? "Ro‘yxatdan o‘tish" : "Kirish";
-  });
-}
+elements.closeDialog.addEventListener("click", closeApplication);
+elements.cancelApplication.addEventListener("click", closeApplication);
+elements.dialog.addEventListener("click", (event) => {
+  if (event.target === elements.dialog) closeApplication();
+});
+elements.dialog.addEventListener("close", () => {
+  if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+});
+elements.applyForm.addEventListener("submit", submitApplication);
 
-if (authForm) {
-  authForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("authName").value.trim() || "Foydalanuvchi";
-    if (profileBtn) profileBtn.textContent = name;
-    alert(isLoginMode ? "Tizimga muvaffaqiyatli kirdingiz!" : `Xush kelibsiz, ${name}! Ro‘yxatdan o‘tdingiz.`);
-    authForm.reset();
-    authModal.classList.remove("open");
-  });
-}
+loadJobs();
