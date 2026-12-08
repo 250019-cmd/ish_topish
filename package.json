@@ -1,0 +1,23 @@
+{
+  "name": "ishtop",
+  "version": "1.1.0",
+  "description": "IshTop — ish topish platformasi (frontend, backend, database)",
+  "private": true,
+  "workspaces": [
+    "backend"
+  ],
+  "scripts": {
+    "setup": "npm run setup -w backend",
+    "start": "npm run start -w backend",
+    "dev": "npm run dev -w backend",
+    "test": "npm test -w backend",
+    "db:generate": "npm run db:generate -w backend",
+    "db:push": "npm run db:push -w backend",
+    "db:seed": "npm run db:seed -w backend",
+    "db:reset": "npm run db:reset -w backend",
+    "db:sql": "npm run db:sql -w backend"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
