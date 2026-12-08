@@ -1,15 +1,17 @@
 {
   "name": "ishtop-backend",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "IshTop vakansiyalar va arizalar API serveri",
   "private": true,
   "main": "index.js",
   "scripts": {
-    "dev": "nodemon index.js",
+    "dev": "nodemon --watch . --watch ../frontend -e js,html,css,svg,webmanifest index.js",
     "start": "node index.js",
-    "db:generate": "prisma generate",
-    "db:push": "prisma db push",
-    "db:seed": "node prisma/seed.js",
+    "db:generate": "prisma generate --schema ../database/schema.prisma",
+    "db:push": "prisma db push --skip-generate --schema ../database/schema.prisma",
+    "db:seed": "node ../database/seed.js",
+    "db:reset": "prisma db push --force-reset --skip-generate --schema ../database/schema.prisma && node ../database/seed.js",
+    "db:sql": "prisma migrate diff --from-empty --to-schema-datamodel ../database/schema.prisma --script --output ../database/schema.sql",
     "setup": "npm run db:generate && npm run db:push && npm run db:seed",
     "test": "node --test"
   },
