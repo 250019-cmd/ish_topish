@@ -1,21 +1,33 @@
 {
-  "name": "backend",
+  "name": "ishtop-backend",
   "version": "1.0.0",
-  "description": "",
+  "description": "IshTop vakansiyalar va arizalar API serveri",
+  "private": true,
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start":"node index.js"
+    "dev": "nodemon index.js",
+    "start": "node index.js",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "node prisma/seed.js",
+    "setup": "npm run db:generate && npm run db:push && npm run db:seed",
+    "test": "node --test"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "jobs",
+    "uzbekistan",
+    "prisma"
+  ],
+  "license": "MIT",
   "type": "commonjs",
-  "devDependencies": {
-    "nodemon": "^3.1.14",
-    "prisma": "^8.0.0-rc.36"
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
-    "@prisma/client": "^6.19.3"
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "nodemon": "3.1.14",
+    "prisma": "6.19.3"
   }
 }

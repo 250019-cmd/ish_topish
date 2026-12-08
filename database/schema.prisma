@@ -1,0 +1,73 @@
+// IshTop ma'lumotlar bazasi sxemasi (SQLite).
+// O'zgartirgandan keyin loyiha ildizida: npm run db:generate && npm run db:push
+// schema.sql shu fayldan avtomatik yaratiladi: npm run db:sql
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Vakansiya. Asosiy matn (title, description) o'zbek tilida,
+// rus va ingliz tarjimalari JobTranslation jadvalida.
+model Job {
+  id           Int              @id @default(autoincrement())
+  title        String
+  company      String
+  // Hudud kodi: tashkent, samarkand, bukhara, fergana, namangan, andijan, remote
+  location     String
+  // Ish turi kodi: full_time, part_time, internship, project
+  jobType      String           @default("full_time") @map("job_type")
+  // Kategoriya kodi: it, design, marketing, sales, education, finance, healthcare, logistics
+  category     String           @default("other")
+  // Oylik maosh so'mda (null — kelishiladi)
+  salaryMin    Int?             @map("salary_min")
+  salaryMax    Int?             @map("salary_max")
+  description  String
+  // Uch tildagi matnlarning kichik harfdagi birikmasi — qidiruv uchun
+  // (SQLite kirill harflarida katta-kichik harfni farqlaydi, shuning uchun kerak).
+  searchText   String           @default("") @map("search_text")
+  translations JobTranslation[]
+  applications Application[]
+  createdAt    DateTime         @default(now()) @map("created_at")
+
+  @@index([location])
+  @@index([jobType])
+  @@index([category])
+  @@index([createdAt])
+  @@map("jobs")
+}
+
+model JobTranslation {
+  id          Int    @id @default(autoincrement())
+  jobId       Int    @map("job_id")
+  // ru | en
+  locale      String
+  title       String
+  description String
+  job         Job    @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([jobId, locale])
+  @@map("job_translations")
+}
+
+model Application {
+  id            Int      @id @default(autoincrement())
+  jobId         Int      @map("job_id")
+  applicantName String   @map("applicant_name")
+  phone         String
+  message       String?
+  // Nomzod saytni qaysi tilda ishlatgan: uz | ru | en
+  locale        String   @default("uz")
+  appliedAt     DateTime @default(now()) @map("applied_at")
+  job           Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  // Bitta telefon raqamidan bitta vakansiyaga faqat bitta ariza.
+  @@unique([jobId, phone])
+  @@index([jobId])
+  @@index([appliedAt])
+  @@map("applications")
+}
