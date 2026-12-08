@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="uz" data-title-key="admin.docTitle">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="IshTop arizalar paneli.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="referrer" content="no-referrer">
+  <title>Arizalar paneli — IshTop</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/theme.js"></script>
+  <script src="/i18n.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/ui.js" defer></script>
+  <script src="/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#mainContent" data-i18n="a11y.skip">Asosiy qismga o'tish</a>
+
+  <header class="site-header admin-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" data-i18n-attr="aria-label:nav.home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8.25 7.25V6.5A2.5 2.5 0 0 1 10.75 4h2.5a2.5 2.5 0 0 1 2.5 2.5v.75h2A2.25 2.25 0 0 1 20 9.5v7.25A2.25 2.25 0 0 1 17.75 19H6.25A2.25 2.25 0 0 1 4 16.75V9.5a2.25 2.25 0 0 1 2.25-2.25h2Zm2 0h3.5V6.5a.5.5 0 0 0-.5-.5h-2.5a.5.5 0 0 0-.5.5v.75Z"/></svg>
+        </span>
+        <span class="logo-text">Ish<span>Top</span></span>
+      </a>
+      <span class="admin-badge" data-i18n="footer.panel">Arizalar paneli</span>
+
+      <div class="header-actions">
+        <div class="dropdown">
+          <button id="langButton" class="pill-button lang-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" data-i18n-attr="aria-label:lang.label;title:lang.label">
+            <img id="langFlag" class="flag" src="/flags/uz.svg" alt="" width="22" height="16">
+            <span id="langCode" class="lang-code">UZ</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="langMenu" class="dropdown-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang="uz"><img class="flag" src="/flags/uz.svg" alt="" width="22" height="16"><span>O'zbekcha</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="ru"><img class="flag" src="/flags/ru.svg" alt="" width="22" height="16"><span>Русский</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en"><img class="flag" src="/flags/gb.svg" alt="" width="22" height="16"><span>English</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button id="themeButton" class="icon-button theme-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" data-i18n-attr="aria-label:theme.label;title:theme.label">
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+            <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg>
+          </button>
+          <div id="themeMenu" class="dropdown-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-option="light"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span data-i18n="theme.light">Yorug'</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg><span data-i18n="theme.dark">Qorong'i</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme-option="auto"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg><span data-i18n="theme.auto">Avto (tizim bo'yicha)</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+
+        <a class="icon-button" href="/" data-i18n-attr="aria-label:admin.back;title:admin.back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="admin-main">
+    <div class="container">
+      <section id="loginView" class="admin-login" aria-labelledby="loginTitle">
+        <span class="admin-login-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg>
+        </span>
+        <h1 id="loginTitle" data-i18n="admin.title">Arizalar paneli</h1>
+        <p data-i18n="admin.text">Kelgan arizalarni ko'ring va CSV faylga yuklab oling.</p>
+        <form id="loginForm" novalidate>
+          <div class="form-field">
+            <label for="tokenInput" data-i18n="admin.tokenLabel">Kirish kaliti</label>
+            <input id="tokenInput" name="token" type="password" autocomplete="current-password" autocapitalize="off" spellcheck="false" maxlength="200" required data-i18n-attr="placeholder:admin.tokenPh" placeholder="ADMIN_TOKEN qiymati">
+          </div>
+          <p id="loginStatus" class="form-status" role="alert"></p>
+          <button id="loginButton" class="button button-brand button-block" type="submit" data-i18n="admin.login">Kirish</button>
+        </form>
+        <p class="admin-hint" data-i18n="admin.hint">Kalit — server sozlamasidagi ADMIN_TOKEN qiymati (backend/.env).</p>
+      </section>
+
+      <section id="panelView" aria-labelledby="panelTitle" hidden>
+        <div class="admin-head">
+          <div>
+            <h1 id="panelTitle" data-i18n="admin.title">Arizalar paneli</h1>
+            <p id="adminTotal" aria-live="polite"></p>
+          </div>
+          <div class="admin-actions">
+            <label class="select-pill">
+              <span class="sr-only" data-i18n="admin.colJob">Vakansiya</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5L4 5Z"/></svg>
+              <select id="jobFilter">
+                <option value="" data-i18n="admin.allJobs">Barcha vakansiyalar</option>
+              </select>
+            </label>
+            <button id="refreshButton" class="button button-secondary button-sm" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3.5h3.5M4 13a8 8 0 0 0 14.6 4.5M20 20v-3.5h-3.5"/></svg>
+              <span data-i18n="admin.refresh">Yangilash</span>
+            </button>
+            <button id="exportButton" class="button button-brand button-sm" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></svg>
+              <span id="exportLabel" data-i18n="admin.export">CSV yuklab olish</span>
+            </button>
+            <button id="logoutButton" class="button button-ghost button-sm" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg>
+              <span data-i18n="admin.logout">Chiqish</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-stats">
+          <div class="stat-card">
+            <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13.5 6.5 5.5A2 2 0 0 1 8.4 4h7.2a2 2 0 0 1 1.9 1.5l2.5 8M4 13.5V18a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4.5M4 13.5h4.5l1 2h5l1-2H20"/></svg></span>
+            <div><strong id="statTotal">—</strong><span data-i18n="admin.statTotal">Jami arizalar</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1m-10 0h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/></svg></span>
+            <div><strong id="statJobsWith">—</strong><span data-i18n="admin.statJobs">Arizali vakansiyalar</span></div>
+          </div>
+          <div class="stat-card">
+            <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+            <div><strong id="statToday">—</strong><span data-i18n="admin.statToday">So'nggi 24 soatda</span></div>
+          </div>
+        </div>
+
+        <p id="panelStatus" class="form-status" role="alert"></p>
+
+        <div class="table-card">
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="admin.colDate">Sana</th>
+                  <th scope="col" data-i18n="admin.colName">Nomzod</th>
+                  <th scope="col" data-i18n="admin.colPhone">Telefon</th>
+                  <th scope="col" data-i18n="admin.colJob">Vakansiya</th>
+                  <th scope="col" data-i18n="admin.colNote">Izoh</th>
+                  <th scope="col" data-i18n="admin.colLang">Til</th>
+                </tr>
+              </thead>
+              <tbody id="applicationsBody"></tbody>
+            </table>
+          </div>
+          <p id="adminEmpty" class="admin-empty" data-i18n="admin.empty" hidden>Hozircha arizalar yo'q.</p>
+        </div>
+
+        <div id="pager" class="pager" hidden>
+          <button id="prevPage" class="button button-secondary button-sm" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            <span data-i18n="admin.prev">Oldingi</span>
+          </button>
+          <span id="pageInfo" class="pager-info"></span>
+          <button id="nextPage" class="button button-secondary button-sm" type="button">
+            <span data-i18n="admin.next">Keyingi</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <p></p>
+  </div>
+</body>
+</html>
