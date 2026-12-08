@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="IshTop orqali O'zbekiston bo'ylab mos vakansiyalarni toping va bir necha qadamda ariza yuboring.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="IshTop">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="IshTop — Ish topish osonroq">
+  <meta property="og:description" content="O'zbekiston bo'ylab vakansiyalar — uch tilda, ro'yxatdan o'tmasdan ariza.">
+  <title>IshTop — Ish topish osonroq</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/theme.js"></script>
+  <script src="/i18n.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/ui.js" defer></script>
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent" data-i18n="a11y.skip">Asosiy qismga o'tish</a>
+
+  <div id="offlineBanner" class="offline-banner" role="status" hidden>
+    <span data-i18n="offline.banner">Internet aloqasi yo'q. Ulanish tiklanganda sahifa o'zi yangilanadi.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" data-i18n-attr="aria-label:nav.home">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M8.25 7.25V6.5A2.5 2.5 0 0 1 10.75 4h2.5a2.5 2.5 0 0 1 2.5 2.5v.75h2A2.25 2.25 0 0 1 20 9.5v7.25A2.25 2.25 0 0 1 17.75 19H6.25A2.25 2.25 0 0 1 4 16.75V9.5a2.25 2.25 0 0 1 2.25-2.25h2Zm2 0h3.5V6.5a.5.5 0 0 0-.5-.5h-2.5a.5.5 0 0 0-.5.5v.75Z"/></svg>
+        </span>
+        <span class="logo-text">Ish<span>Top</span></span>
+      </a>
+
+      <nav id="mainNav" class="main-nav" data-i18n-attr="aria-label:nav.main">
+        <a href="#jobsSection" data-i18n="nav.jobs">Vakansiyalar</a>
+        <a href="#categoriesSection" data-i18n="nav.categories">Kategoriyalar</a>
+        <a href="#howItWorks" data-i18n="nav.how">Qanday ishlaydi?</a>
+        <a href="/admin" data-i18n="nav.employers">Ish beruvchilar</a>
+        <a class="nav-mobile-only nav-saved-link" href="#jobsSection" data-saved-link>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+          <span data-i18n="nav.saved">Saqlanganlar</span>
+          <span class="count-badge" data-saved-count hidden>0</span>
+        </a>
+        <a class="nav-mobile-only button button-brand nav-cta" href="#jobsSection" data-i18n="nav.findJob">Ish topish</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="savedHeaderButton" class="icon-button saved-header-button" type="button" data-saved-link data-i18n-attr="aria-label:nav.saved;title:nav.saved">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+          <span class="count-badge count-badge-float" data-saved-count hidden>0</span>
+        </button>
+
+        <div class="dropdown">
+          <button id="langButton" class="pill-button lang-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu" data-i18n-attr="aria-label:lang.label;title:lang.label">
+            <img id="langFlag" class="flag" src="/flags/uz.svg" alt="" width="22" height="16">
+            <span id="langCode" class="lang-code">UZ</span>
+            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="langMenu" class="dropdown-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="true" data-lang="uz"><img class="flag" src="/flags/uz.svg" alt="" width="22" height="16"><span>O'zbekcha</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="ru"><img class="flag" src="/flags/ru.svg" alt="" width="22" height="16"><span>Русский</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-lang="en"><img class="flag" src="/flags/gb.svg" alt="" width="22" height="16"><span>English</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+
+        <div class="dropdown">
+          <button id="themeButton" class="icon-button theme-button" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="themeMenu" data-i18n-attr="aria-label:theme.label;title:theme.label">
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+            <svg class="theme-icon theme-icon-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg>
+          </button>
+          <div id="themeMenu" class="dropdown-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-option="light"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span data-i18n="theme.light">Yorug'</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="false" data-theme-option="dark"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg><span data-i18n="theme.dark">Qorong'i</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="menuitemradio" aria-checked="true" data-theme-option="auto"><svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path class="fill" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/></svg><span data-i18n="theme.auto">Avto (tizim bo'yicha)</span><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button>
+          </div>
+        </div>
+
+        <a class="button button-brand header-cta" href="#jobsSection">
+          <span data-i18n="nav.findJob">Ish topish</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+
+        <button id="menuToggle" class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="mainNav" data-i18n-attr="aria-label:nav.menuOpen">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <img class="flag flag-round" src="/flags/uz.svg" alt="" width="18" height="18">
+            <span data-i18n="hero.eyebrow">O'zbekiston bo'ylab ish o'rinlari</span>
+          </p>
+          <h1 id="heroTitle">
+            <span data-i18n="hero.titleA">Yangi ish. Yangi bosqich.</span>
+            <span class="marker" data-i18n="hero.titleB">Bir joyda.</span>
+          </h1>
+          <p class="hero-text" data-i18n="hero.text">Mos vakansiyani toping, shartlarni solishtiring va ro'yxatdan o'tmasdan bir daqiqada ariza yuboring.</p>
+
+          <form id="searchForm" class="search-panel" role="search">
+            <div class="search-field search-field-wide">
+              <label class="sr-only" for="searchInput" data-i18n="search.label">Lavozim, kompaniya yoki kalit so'z</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.4a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></svg>
+              <input id="searchInput" name="q" type="search" autocomplete="off" enterkeyhint="search" maxlength="100" data-i18n-attr="placeholder:search.placeholder" placeholder="Lavozim yoki kompaniya">
+            </div>
+            <div class="search-divider" aria-hidden="true"></div>
+            <div class="search-field search-field-select">
+              <label class="sr-only" for="locationFilter" data-i18n="search.region">Hudud</label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <select id="locationFilter" name="location">
+                <option value="all" data-i18n="search.allRegions">Barcha hududlar</option>
+              </select>
+            </div>
+            <button class="button button-brand search-button" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m2.35-5.4a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></svg>
+              <span data-i18n="search.submit">Qidirish</span>
+            </button>
+          </form>
+
+          <div class="popular-searches">
+            <span data-i18n="popular.label">Ko'p qidiriladi:</span>
+            <div id="popularChips" class="chip-row"></div>
+          </div>
+
+          <dl class="hero-stats" data-i18n-attr="aria-label:stats.aria">
+            <div><dt id="statJobsLabel">vakansiya</dt><dd id="statJobs">—</dd></div>
+            <div><dt id="statCompaniesLabel">kompaniya</dt><dd id="statCompanies">—</dd></div>
+            <div><dt id="statLocationsLabel">hudud</dt><dd id="statLocations">—</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="bento">
+            <div class="bento-card bento-latest">
+              <div class="bento-head">
+                <span class="bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 8V7a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1m-10 0h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z"/></svg></span>
+                <span class="bento-head-text"><strong data-i18n="bento.latest">Yangi vakansiyalar</strong><small data-i18n="bento.latestSub">Eng so'nggi e'lonlar</small></span>
+                <span class="live-dot" aria-hidden="true"></span>
+              </div>
+              <ul id="latestJobs" class="latest-list">
+                <li><span class="latest-item is-skeleton" aria-hidden="true"><span class="company-logo skeleton-block"></span><span class="latest-text"><span class="skeleton-line w-70"></span><span class="skeleton-line w-45"></span></span></span></li>
+                <li><span class="latest-item is-skeleton" aria-hidden="true"><span class="company-logo skeleton-block"></span><span class="latest-text"><span class="skeleton-line w-60"></span><span class="skeleton-line w-35"></span></span></span></li>
+                <li><span class="latest-item is-skeleton" aria-hidden="true"><span class="company-logo skeleton-block"></span><span class="latest-text"><span class="skeleton-line w-75"></span><span class="skeleton-line w-40"></span></span></span></li>
+              </ul>
+            </div>
+            <div class="bento-card bento-tile tile-brand">
+              <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 3 4 14h7l-1 7 9-11h-7l1-7Z"/></svg></span>
+              <strong data-i18n="bento.noRegTitle">Ro'yxatdan o'tish shart emas</strong>
+              <small data-i18n="bento.noRegText">Ariza bir daqiqada</small>
+            </div>
+            <div class="bento-card bento-tile tile-ink">
+              <span class="flag-stack" aria-hidden="true">
+                <img class="flag flag-round" src="/flags/uz.svg" alt="" width="28" height="28">
+                <img class="flag flag-round" src="/flags/ru.svg" alt="" width="28" height="28">
+                <img class="flag flag-round" src="/flags/gb.svg" alt="" width="28" height="28">
+              </span>
+              <strong data-i18n="bento.langTitle">3 tilda</strong>
+              <small>O'zbekcha · Русский · English</small>
+            </div>
+          </div>
+          <div class="floating-toast" aria-hidden="true">
+            <span class="floating-toast-icon"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+            <span data-i18n="bento.toast">Ariza yuborildi</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categoriesSection" class="section categories-section" aria-labelledby="categoriesTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="categories.kicker">Yo'nalishlar</p>
+            <h2 id="categoriesTitle" data-i18n="categories.title">Kategoriya bo'yicha tanlang</h2>
+          </div>
+          <p class="section-lead" data-i18n="categories.text">O'zingizga yaqin sohani tanlang — mos vakansiyalar darhol saralanadi.</p>
+        </div>
+        <div id="categoryGrid" class="category-grid">
+          <div class="category-tile is-skeleton" aria-hidden="true"><span class="category-icon skeleton-block"></span><span class="skeleton-line w-70 tall"></span><span class="skeleton-line w-40"></span></div>
+          <div class="category-tile is-skeleton" aria-hidden="true"><span class="category-icon skeleton-block"></span><span class="skeleton-line w-60 tall"></span><span class="skeleton-line w-35"></span></div>
+          <div class="category-tile is-skeleton" aria-hidden="true"><span class="category-icon skeleton-block"></span><span class="skeleton-line w-75 tall"></span><span class="skeleton-line w-40"></span></div>
+          <div class="category-tile is-skeleton" aria-hidden="true"><span class="category-icon skeleton-block"></span><span class="skeleton-line w-60 tall"></span><span class="skeleton-line w-45"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jobsSection" class="section jobs-section" aria-labelledby="jobsTitle">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker" data-i18n="jobs.kicker">Ochiq imkoniyatlar</p>
+            <h2 id="jobsTitle" data-i18n="jobs.title">Siz uchun vakansiyalar</h2>
+          </div>
+          <p id="jobsCount" class="results-count" aria-live="polite" data-i18n="jobs.loading">Yuklanmoqda...</p>
+        </div>
+
+        <div class="jobs-toolbar">
+          <div id="typeFilters" class="filter-chips" role="group" data-i18n-attr="aria-label:jobs.typeAria">
+            <button type="button" class="chip" data-type="all" aria-pressed="true" data-i18n="jobs.allTypes">Barchasi</button>
+          </div>
+          <div class="toolbar-controls">
+            <label class="select-pill">
+              <span class="sr-only" data-i18n="sort.label">Saralash</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg>
+              <select id="sortSelect">
+                <option value="new" data-i18n="sort.new">Avval yangilari</option>
+                <option value="salary" data-i18n="sort.salary">Maosh: yuqoridan</option>
+              </select>
+            </label>
+            <button id="savedFilter" class="toggle-pill" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+              <span data-i18n="saved.toggle">Saqlanganlar</span>
+              <span class="count-badge" data-saved-count hidden>0</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="activeFilters" class="active-filters" hidden></div>
+
+        <div id="jobsLoading" class="jobs-grid skeleton-grid" aria-hidden="true">
+          <div class="job-card is-skeleton"><span class="company-logo skeleton-block"></span><span class="skeleton-line w-70 tall"></span><span class="skeleton-line w-45"></span><span class="skeleton-line"></span><span class="skeleton-line w-85"></span><span class="skeleton-line w-40 tall"></span></div>
+          <div class="job-card is-skeleton"><span class="company-logo skeleton-block"></span><span class="skeleton-line w-60 tall"></span><span class="skeleton-line w-35"></span><span class="skeleton-line"></span><span class="skeleton-line w-75"></span><span class="skeleton-line w-45 tall"></span></div>
+          <div class="job-card is-skeleton"><span class="company-logo skeleton-block"></span><span class="skeleton-line w-75 tall"></span><span class="skeleton-line w-40"></span><span class="skeleton-line"></span><span class="skeleton-line w-60"></span><span class="skeleton-line w-35 tall"></span></div>
+        </div>
+        <p id="jobsLoadingText" class="sr-only" role="status"></p>
+
+        <div id="jobsError" class="state-panel error-panel" role="alert" hidden>
+          <span class="state-icon" aria-hidden="true">!</span>
+          <div>
+            <h3 data-i18n="error.title">Vakansiyalarni yuklab bo'lmadi</h3>
+            <p data-i18n="error.text">Server ishlayotganini tekshirib, qayta urinib ko'ring.</p>
+          </div>
+          <button id="retryJobs" class="button button-secondary" type="button" data-i18n="error.retry">Qayta urinish</button>
+        </div>
+
+        <div id="jobsEmpty" class="state-panel empty-panel" hidden>
+          <span class="state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.4a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></svg>
+          </span>
+          <div>
+            <h3 id="emptyTitle" data-i18n="empty.title">Mos vakansiya topilmadi</h3>
+            <p id="emptyText" data-i18n="empty.text">Qidiruv so'zini yoki filtrlarni o'zgartirib ko'ring.</p>
+          </div>
+          <button id="emptyReset" class="button button-secondary" type="button" data-i18n="empty.reset">Barchasini ko'rsatish</button>
+        </div>
+
+        <div id="jobsGrid" class="jobs-grid" hidden></div>
+
+        <div id="loadMoreWrap" class="load-more" hidden>
+          <button id="loadMore" class="button button-secondary" type="button">Yana ko'rsatish</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="howItWorks" class="section steps-section" aria-labelledby="stepsTitle">
+      <div class="container">
+        <div class="section-heading section-heading-center">
+          <div>
+            <p class="section-kicker" data-i18n="steps.kicker">Oddiy jarayon</p>
+            <h2 id="stepsTitle" data-i18n="steps.title">Ish topish uch qadamda</h2>
+          </div>
+        </div>
+        <ol class="steps-list">
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35m2.35-5.4a7.75 7.75 0 1 1-15.5 0 7.75 7.75 0 0 1 15.5 0Z"/></svg></span>
+            <h3 data-i18n="steps.s1t">Qidiring</h3>
+            <p data-i18n="steps.s1d">Lavozim, hudud, kategoriya yoki ish turi bo'yicha mos ishlarni saralang.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg></span>
+            <h3 data-i18n="steps.s2t">Solishtiring</h3>
+            <p data-i18n="steps.s2d">Vazifa, maosh va shartlarni batafsil ko'ring, yoqqanlarini saqlab qo'ying.</p>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <span class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14m11-11-7 18-4-7-7-4 18-7Z"/></svg></span>
+            <h3 data-i18n="steps.s3t">Ariza yuboring</h3>
+            <p data-i18n="steps.s3d">Ism va telefon raqamingizni kiriting — ariza darhol ish beruvchiga yetadi.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section cta-section" aria-labelledby="ctaTitle">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-copy">
+            <p class="section-kicker" data-i18n="cta.kicker">Ish beruvchilar uchun</p>
+            <h2 id="ctaTitle" data-i18n="cta.title">Kelgan arizalarni bir joyda ko'ring</h2>
+            <p data-i18n="cta.text">Arizalar paneli orqali nomzodlarni ko'rib chiqing va ro'yxatni CSV faylga yuklab oling.</p>
+          </div>
+          <a class="button button-brand button-lg" href="/admin">
+            <span data-i18n="cta.button">Arizalar paneli</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" data-i18n-attr="aria-label:nav.home">
+            <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.25 7.25V6.5A2.5 2.5 0 0 1 10.75 4h2.5a2.5 2.5 0 0 1 2.5 2.5v.75h2A2.25 2.25 0 0 1 20 9.5v7.25A2.25 2.25 0 0 1 17.75 19H6.25A2.25 2.25 0 0 1 4 16.75V9.5a2.25 2.25 0 0 1 2.25-2.25h2Zm2 0h3.5V6.5a.5.5 0 0 0-.5-.5h-2.5a.5.5 0 0 0-.5.5v.75Z"/></svg></span>
+            <span class="logo-text">Ish<span>Top</span></span>
+          </a>
+          <p data-i18n="footer.tagline">Ish izlovchilar va ish beruvchilarni bog'laydigan platforma.</p>
+        </div>
+        <nav class="footer-col" aria-labelledby="footerPlatform">
+          <h3 id="footerPlatform" data-i18n="footer.platform">Platforma</h3>
+          <a href="#jobsSection" data-i18n="nav.jobs">Vakansiyalar</a>
+          <a href="#categoriesSection" data-i18n="nav.categories">Kategoriyalar</a>
+          <a href="#howItWorks" data-i18n="nav.how">Qanday ishlaydi?</a>
+          <a href="#jobsSection" data-saved-link data-i18n="nav.saved">Saqlanganlar</a>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footerEmployers">
+          <h3 id="footerEmployers" data-i18n="footer.employers">Ish beruvchilar</h3>
+          <a href="/admin" data-i18n="footer.panel">Arizalar paneli</a>
+        </nav>
+        <div class="footer-col">
+          <h3 data-i18n="footer.language">Til</h3>
+          <div class="footer-langs">
+            <button type="button" data-lang="uz" aria-pressed="true"><img class="flag" src="/flags/uz.svg" alt="" width="22" height="16"><span>O'zbekcha</span></button>
+            <button type="button" data-lang="ru" aria-pressed="false"><img class="flag" src="/flags/ru.svg" alt="" width="22" height="16"><span>Русский</span></button>
+            <button type="button" data-lang="en" aria-pressed="false"><img class="flag" src="/flags/gb.svg" alt="" width="22" height="16"><span>English</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="currentYear">2026</span> IshTop. <span data-i18n="footer.rights">Barcha huquqlar himoyalangan.</span></p>
+        <a class="back-to-top" href="#mainContent"><span data-i18n="footer.top">Yuqoriga</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <template id="jobCardTemplate">
+    <article class="job-card">
+      <div class="job-card-head">
+        <span class="company-logo" aria-hidden="true"></span>
+        <div class="job-company-wrap">
+          <p class="job-company"></p>
+          <p class="job-meta">
+            <span class="job-posted"></span>
+            <span class="applied-badge" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-i18n="card.applied">Ariza yuborilgan</span></span>
+          </p>
+        </div>
+        <button class="save-button" type="button" data-action="save" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+        </button>
+      </div>
+      <h3 class="job-title"><button class="job-title-button" type="button" data-action="details"></button></h3>
+      <ul class="job-tags">
+        <li class="tag tag-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></li>
+        <li class="tag tag-type"></li>
+        <li class="tag tag-category"></li>
+      </ul>
+      <p class="job-description"></p>
+      <div class="job-card-footer">
+        <div class="job-salary-wrap">
+          <span class="job-salary-label" data-i18n="card.salary">Oylik maosh</span>
+          <strong class="job-salary"></strong>
+        </div>
+        <button class="button button-brand button-sm apply-button" type="button" data-action="apply">
+          <span data-i18n="card.apply">Ariza yuborish</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="jobDialog" class="app-dialog" aria-labelledby="jobDialogTitle">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" data-close data-i18n-attr="aria-label:detail.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="detail-head">
+        <span id="detailLogo" class="company-logo company-logo-lg" aria-hidden="true"></span>
+        <div>
+          <p id="detailCompany" class="detail-company"></p>
+          <h2 id="jobDialogTitle"></h2>
+        </div>
+      </div>
+      <dl class="detail-facts">
+        <div class="fact fact-salary"><dt data-i18n="detail.salary">Oylik maosh</dt><dd id="detailSalary"></dd></div>
+        <div class="fact"><dt data-i18n="detail.location">Hudud</dt><dd id="detailLocation"></dd></div>
+        <div class="fact"><dt data-i18n="detail.type">Ish turi</dt><dd id="detailType"></dd></div>
+        <div class="fact"><dt data-i18n="detail.category">Kategoriya</dt><dd id="detailCategory"></dd></div>
+      </dl>
+      <p class="detail-posted">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        <span><span data-i18n="detail.posted">E'lon qilingan</span>: <span id="detailPosted"></span></span>
+      </p>
+      <h3 class="detail-subtitle" data-i18n="detail.about">Vakansiya haqida</h3>
+      <p id="detailDescription" class="detail-description"></p>
+      <p id="detailApplied" class="detail-applied" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        <span data-i18n="detail.applied">Siz bu vakansiyaga ariza yuborgansiz.</span>
+      </p>
+      <div class="share-row">
+        <span class="share-label" data-i18n="detail.share">Ulashish</span>
+        <a id="shareTelegram" class="share-button share-telegram" href="https://t.me/share/url" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.2 4.3 2.9 11.4c-.9.4-.9 1.6 0 1.9l4.5 1.5 1.7 5.4c.2.7 1.1.9 1.6.4l2.5-2.4 4.6 3.4c.6.5 1.5.1 1.7-.6L22.6 5.6c.2-.9-.6-1.6-1.4-1.3ZM9.5 14.3l8-6.3-6.5 7.6-.3 3-1.2-4.3Z"/></svg>
+        </a>
+        <a id="shareWhatsapp" class="share-button share-whatsapp" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3Zm4.6 12.6c-.2.6-1.1 1.1-1.6 1.2-.4.1-1 .1-1.6-.1-.4-.1-.8-.3-1.4-.5-2.5-1.1-4.1-3.6-4.2-3.7-.1-.2-1-1.3-1-2.5s.6-1.8.9-2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.3.4-.4.4c-.1.1-.3.3-.1.5.1.3.6 1 1.3 1.6.9.8 1.6 1 1.9 1.2.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+        </a>
+        <button id="copyLink" class="share-button" type="button" data-i18n-attr="aria-label:detail.copy;title:detail.copy">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1-1"/></svg>
+        </button>
+        <button id="nativeShare" class="share-button" type="button" hidden data-i18n-attr="aria-label:detail.share;title:detail.share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12L7.5 7.5M12 3l4.5 4.5M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg>
+        </button>
+      </div>
+      <div class="dialog-actions">
+        <button id="detailSave" class="button button-secondary" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5Z"/></svg>
+          <span id="detailSaveText">Saqlash</span>
+        </button>
+        <button id="detailApply" class="button button-brand" type="button">
+          <span data-i18n="detail.apply">Ariza yuborish</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="applyDialog" class="app-dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-shell">
+      <button class="dialog-close" type="button" data-close data-i18n-attr="aria-label:apply.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <p class="dialog-kicker" data-i18n="apply.kicker">Ariza topshirish</p>
+      <h2 id="dialogTitle" data-i18n="apply.title">Ma'lumotlaringizni kiriting</h2>
+      <div class="selected-job">
+        <span id="dialogJobLogo" class="company-logo" aria-hidden="true"></span>
+        <div>
+          <strong id="dialogJobTitle"></strong>
+          <span id="dialogJobMeta"></span>
+        </div>
+      </div>
+
+      <form id="applyForm" novalidate>
+        <input id="applicationJobId" name="jobId" type="hidden">
+        <div class="form-field">
+          <label for="applicantName"><span data-i18n="apply.name">Ism-familiya</span> <span class="required" aria-hidden="true">*</span></label>
+          <input id="applicantName" name="applicantName" type="text" autocomplete="name" autocapitalize="words" minlength="2" maxlength="100" required aria-describedby="applicantNameError" data-i18n-attr="placeholder:apply.namePh" placeholder="Masalan: Nozima Karimova">
+          <p id="applicantNameError" class="field-error" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="applicantPhone"><span data-i18n="apply.phone">Telefon raqami</span> <span class="required" aria-hidden="true">*</span></label>
+          <input id="applicantPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required aria-describedby="applicantPhoneError" placeholder="+998 90 123 45 67">
+          <p id="applicantPhoneError" class="field-error" hidden></p>
+        </div>
+        <div class="form-field">
+          <label for="applicantMessage"><span data-i18n="apply.note">Qisqacha izoh</span> <span class="optional" data-i18n="apply.optional">(ixtiyoriy)</span></label>
+          <textarea id="applicantMessage" name="message" rows="4" maxlength="1000" aria-describedby="applicantMessageError messageCounter" data-i18n-attr="placeholder:apply.notePh" placeholder="Tajriba yoki suhbat uchun qulay vaqtni yozishingiz mumkin"></textarea>
+          <div class="field-foot">
+            <p id="applicantMessageError" class="field-error" hidden></p>
+            <span id="messageCounter" class="char-counter">0 / 1000</span>
+          </div>
+        </div>
+
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" type="button" data-close data-i18n="apply.cancel">Bekor qilish</button>
+          <button id="submitApplication" class="button button-brand" type="submit" data-i18n="apply.submit">Arizani yuborish</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <p></p>
+  </div>
+</body>
+</html>
