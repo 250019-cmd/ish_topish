@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250">
+  <defs>
+    <path id="s" fill="#fff" d="M0,-1L.225,-.309L.951,-.309L.363,.118L.588,.809L0,.382L-.588,.809L-.363,.118L-.951,-.309L-.225,-.309Z"/>
+  </defs>
+  <rect width="500" height="250" fill="#1eb53a"/>
+  <rect width="500" height="170" fill="#ce1126"/>
+  <rect width="500" height="165" fill="#fff"/>
+  <rect width="500" height="85" fill="#ce1126"/>
+  <rect width="500" height="80" fill="#0099b5"/>
+  <circle cx="70" cy="40" r="30" fill="#fff"/>
+  <circle cx="82" cy="40" r="27" fill="#0099b5"/>
+  <g>
+    <use href="#s" transform="translate(160 18) scale(7)"/>
+    <use href="#s" transform="translate(182 18) scale(7)"/>
+    <use href="#s" transform="translate(204 18) scale(7)"/>
+    <use href="#s" transform="translate(138 40) scale(7)"/>
+    <use href="#s" transform="translate(160 40) scale(7)"/>
+    <use href="#s" transform="translate(182 40) scale(7)"/>
+    <use href="#s" transform="translate(204 40) scale(7)"/>
+    <use href="#s" transform="translate(116 62) scale(7)"/>
+    <use href="#s" transform="translate(138 62) scale(7)"/>
+    <use href="#s" transform="translate(160 62) scale(7)"/>
+    <use href="#s" transform="translate(182 62) scale(7)"/>
+    <use href="#s" transform="translate(204 62) scale(7)"/>
+  </g>
+</svg>

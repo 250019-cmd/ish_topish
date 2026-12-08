@@ -1,0 +1,19 @@
+{
+  "name": "IshTop — Ish topish osonroq",
+  "short_name": "IshTop",
+  "description": "O'zbekiston bo'ylab vakansiyalar — uch tilda (O'zbekcha, Русский, English).",
+  "lang": "uz",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f7f2",
+  "theme_color": "#0e7a4e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
